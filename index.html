@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>ОПГ «ХХХХ»</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101116;--panel:#191b23;--panel2:#20232d;--line:#303440;--text:#f4f4f6;--muted:#a4a8b5;--accent:#a78bfa;--accent2:#7c3aed}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29213d 0,transparent 50%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}
+    button,input,textarea{font:inherit} button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;background:var(--accent);color:#171321} button.secondary{background:#292d39;color:var(--text);border:1px solid var(--line)} button.danger{background:#51252c;color:#ffdce0}
+    .wrap{max-width:1120px;margin:auto;padding:28px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:22px}
+    .brand{font-weight:800;letter-spacing:.04em;font-size:clamp(22px,4vw,34px)} .brand span{color:var(--accent)}
+    .sub{color:var(--muted);font-size:14px;margin-top:6px}.actions{display:flex;gap:9px;flex-wrap:wrap}
+    .hero{padding:48px 0 24px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);max-width:620px}
+    .toolbar{display:flex;gap:12px;align-items:center;margin:22px 0}.toolbar input{flex:1}
+    input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#14161d;color:var(--text);outline:none}input:focus,textarea:focus{border-color:var(--accent)} textarea{min-height:90px;resize:vertical}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}.person{background:linear-gradient(160deg,#222531,#171920);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.18s}.person:hover{transform:translateY(-3px);border-color:#7562a7}
+    .cover{height:240px;background:#282b36;display:flex;align-items:center;justify-content:center;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}.placeholder{font-size:56px;color:#777d8e}
+    .person-info{padding:15px}.person-info h3{margin:0 0 5px;font-size:18px}.person-info p{margin:0;color:var(--muted);font-size:13px}
+    .empty{padding:35px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--muted);grid-column:1/-1}
+    .view{display:none}.view.active{display:block}.back{margin:24px 0}.profile{display:grid;grid-template-columns:minmax(230px, .8fr) 1.2fr;gap:28px;margin-top:18px}.profile-main{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.profile-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:13px;background:#282b36}.profile h2{font-size:30px;margin:0 0 12px}.field{margin:20px 0}.field h4{margin:0 0 7px;color:var(--accent);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.field p{white-space:pre-wrap;color:#d7d8df;margin:0;line-height:1.65}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line);cursor:pointer}
+    .admin-panel{margin-top:24px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:18px}.admin-panel h2{margin-top:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.status{margin:12px 0;color:var(--accent);font-size:13px;white-space:pre-wrap}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal.open{display:flex}.modal img{max-width:min(95vw,1000px);max-height:90vh;object-fit:contain;border-radius:12px}.foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:#777d8e;font-size:12px}
+    @media(max-width:700px){.top{align-items:flex-start;flex-direction:column}.profile{grid-template-columns:1fr}.profile-photo{max-height:430px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.toolbar{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">ОПГ <span>«ХХХХ»</span></div><div class="sub">Свои люди. Свои истории.</div></div>
+    <div class="actions"><button class="secondary" id="adminBtn">Вход для администратора</button></div>
+  </header>
+
+  <main>
+    <section id="homeView" class="view active">
+      <div class="hero"><div class="eyebrow">Наш состав</div><h1>Лица, которые знают друг друга</h1><p>Здесь собраны профили нашей группы. Нажми на карточку, чтобы открыть информацию и фотографии.</p></div>
+      <div class="toolbar"><input id="search" placeholder="Найти одногруппника по имени…"></div>
+      <div id="peopleGrid" class="grid"><div class="empty">Подключи базу данных по инструкции, чтобы добавить первые профили.</div></div>
+    </section>
+
+    <section id="profileView" class="view">
+      <button class="secondary back" id="backBtn">← Назад к списку</button>
+      <div id="profileContent"></div>
+    </section>
+
+    <section id="adminView" class="view">
+      <button class="secondary back" id="adminBack">← На главную</button>
+      <div class="admin-panel">
+        <h2>Панель администратора</h2>
+        <div id="loginBox">
+          <p class="hint">Войди с адресом электронной почты и паролем администратора, созданными в Supabase по инструкции.</p>
+          <div class="formgrid"><input id="email" type="email" placeholder="Электронная почта"><input id="password" type="password" placeholder="Пароль"></div>
+          <div class="form-actions"><button id="loginBtn">Войти</button></div>
+        </div>
+        <div id="editorBox" class="hidden">
+          <p class="hint">Заполни данные. Чтобы добавить несколько фотографий, выбери их все сразу в окне выбора файлов. Первая фотография станет главной.</p>
+          <div class="formgrid">
+            <input id="name" placeholder="Имя и фамилия">
+            <input id="interests" placeholder="Интересы">
+            <textarea id="character" placeholder="Характеристика"></textarea>
+            <textarea id="facts" placeholder="Забавные факты"></textarea>
+            <div class="wide"><label class="hint" for="photos">Фотографии профиля (можно выбрать несколько)</label><input id="photos" type="file" accept="image/*" multiple></div>
+          </div>
+          <div class="form-actions"><button id="saveBtn">Сохранить профиль</button><button class="secondary" id="clearBtn">Очистить форму</button><button class="secondary" id="logoutBtn">Выйти</button></div>
+          <div id="adminStatus" class="status"></div>
+          <h3>Существующие профили</h3><div id="adminList" class="grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">ОПГ «ХХХХ» · Частный проект группы. Публикуйте фотографии и личную информацию только с согласия изображённых людей.</footer>
+</div>
+<div class="modal" id="lightbox"><img id="lightboxImg" alt="Фотография"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ВСТАВЬ СЮДА URL И ANON KEY ИЗ НАСТРОЕК SUPABASE */
+const SUPABASE_URL = "ВСТАВЬ_URL_ПРОЕКТА";
+const SUPABASE_ANON_KEY = "ВСТАВЬ_ANON_KEY";
+const BUCKET = "profile-photos";
+let db = null, currentUser = null, people = [], editingId = null;
+
+const $ = id => document.getElementById(id);
+function show(view){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); $(view).classList.add('active'); window.scrollTo(0,0); }
+function configured(){return SUPABASE_URL.startsWith('https://') && !SUPABASE_ANON_KEY.includes('ВСТАВЬ');}
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function status(s){$('adminStatus').textContent=s;}
+async function init(){
+ if(!configured()){ $('peopleGrid').innerHTML='<div class="empty">Сайт подготовлен. Сначала подключи бесплатную базу Supabase по файлу ИНСТРУКЦИЯ.md.</div>'; return; }
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ await loadPeople();
+ const {data:{session}}=await db.auth.getSession(); currentUser=session?.user||null; updateAdmin();
+}
+async function loadPeople(){
+ const {data,error}=await db.from('people').select('*, photos(*)').order('created_at',{ascending:false});
+ if(error){$('peopleGrid').innerHTML='<div class="empty">Не удалось загрузить список. Проверь настройки Supabase.</div>';return;}
+ people=data||[]; renderPeople();
+}
+function cover(p){return (p.photos||[]).sort((a,b)=>a.position-b.position)[0]?.url||'';}
+function renderPeople(filter=''){
+ const list=people.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));
+ $('peopleGrid').innerHTML=list.length?list.map(p=>`<article class="person" data-open="${p.id}"><div class="cover">${cover(p)?`<img src="${escapeHtml(cover(p))}" alt="">`:'<div class="placeholder">✦</div>'}</div><div class="person-info"><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.interests||'Профиль одногруппника')}</p></div></article>`).join(''):'<div class="empty">Пока никого нет. Администратор может добавить первый профиль.</div>';
+ document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openProfile(el.dataset.open));
+}
+function openProfile(id){
+ const p=people.find(x=>x.id===id); if(!p)return;
+ const imgs=(p.photos||[]).sort((a,b)=>a.position-b.position);
+ $('profileContent').innerHTML=`<div class="profile"><div><img class="profile-photo" src="${escapeHtml(imgs[0]?.url||'')}" alt=""></div><div class="profile-main"><h2>${escapeHtml(p.name)}</h2><div class="field"><h4>Интересы</h4><p>${escapeHtml(p.interests||'Пока не заполнено')}</p></div><div class="field"><h4>Характеристика</h4><p>${escapeHtml(p.character||'Пока не заполнено')}</p></div><div class="field"><h4>Забавные факты</h4><p>${escapeHtml(p.facts||'Пока не заполнено')}</p></div><div class="field"><h4>Фотогалерея · ${imgs.length}</h4><div class="gallery">${imgs.map(i=>`<img src="${escapeHtml(i.url)}" alt="Фото" data-photo="${escapeHtml(i.url)}">`).join('')}</div></div></div></div>`;
+ document.querySelectorAll('[data-photo]').forEach(el=>el.onclick=()=>{ $('lightboxImg').src=el.dataset.photo; $('lightbox').classList.add('open'); });
+ show('profileView');
+}
+function updateAdmin(){ $('loginBox').classList.toggle('hidden',!!currentUser); $('editorBox').classList.toggle('hidden',!currentUser); if(currentUser)renderAdminList(); }
+function renderAdminList(){
+ $('adminList').innerHTML=people.map(p=>`<div class="person" style="padding:14px;cursor:default"><b>${escapeHtml(p.name)}</b><div class="form-actions"><button class="secondary" data-edit="${p.id}">Изменить</button><button class="danger" data-delete="${p.id}">Удалить</button></div></div>`).join('')||'<div class="empty">Профилей пока нет.</div>';
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editPerson(b.dataset.edit));
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deletePerson(b.dataset.delete));
+}
+function editPerson(id){const p=people.find(x=>x.id===id);editingId=id;$('name').value=p.name;$('interests').value=p.interests||'';$('character').value=p.character||'';$('facts').value=p.facts||'';status('Режим редактирования. Новые фото добавятся к существующим.');window.scrollTo(0,document.body.scrollHeight);}
+function clearForm(){editingId=null;['name','interests','character','facts'].forEach(id=>$(id).value='');$('photos').value='';status('Форма очищена.');}
+async function savePerson(){
+ const name=$('name').value.trim(); if(!name){status('Укажи имя и фамилию.');return;}
+ status('Сохраняю профиль…');
+ let row={name,interests:$('interests').value.trim(),character:$('character').value.trim(),facts:$('facts').value.trim()};
+ let result=editingId?await db.from('people').update(row).eq('id',editingId).select().single():await db.from('people').insert(row).select().single();
+ if(result.error){status('Ошибка сохранения: '+result.error.message);return;}
+ const personId=editingId||result.data.id, files=[...$('photos').files];
+ for(let i=0;i<files.length;i++){
+   const file=files[i]; if(!file.type.startsWith('image/'))continue;
+   const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_'), path=`${personId}/${Date.now()}_${i}_${safe}`;
+   const up=await db.storage.from(BUCKET).upload(path,file,{upsert:false});
+   if(up.error){status('Профиль сохранён, но фото не загрузилось: '+up.error.message);return;}
+   const {data:{publicUrl}}=db.storage.from(BUCKET).getPublicUrl(path);
+   const ins=await db.from('photos').insert({person_id:personId,url:publicUrl,storage_path:path,position:Date.now()+i});
+   if(ins.error){status('Фото загружено, но не добавилось в галерею: '+ins.error.message);return;}
+ }
+ clearForm(); await loadPeople(); renderAdminList(); status('Готово! Профиль сохранён.');
+}
+async function deletePerson(id){
+ if(!confirm('Удалить профиль и все его фотографии?'))return;
+ const p=people.find(x=>x.id===id); for(const ph of (p.photos||[])){if(ph.storage_path)await db.storage.from(BUCKET).remove([ph.storage_path]);}
+ const {error}=await db.from('people').delete().eq('id',id); if(error){status(error.message);return;} await loadPeople();renderAdminList();status('Профиль удалён.');
+}
+$('adminBtn').onclick=()=>show('adminView');$('backBtn').onclick=()=>show('homeView');$('adminBack').onclick=()=>show('homeView');
+$('search').oninput=e=>renderPeople(e.target.value);
+$('loginBtn').onclick=async()=>{if(!db){status('Сначала подключи Supabase.');return;}const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){alert('Не удалось войти: '+error.message);return;}currentUser=data.user;updateAdmin();};
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();currentUser=null;updateAdmin();show('homeView');};
+$('saveBtn').onclick=savePerson;$('clearBtn').onclick=clearForm;
+$('lightbox').onclick=()=> $('lightbox').classList.remove('open');
+init();
+</script>
+</body></html>
